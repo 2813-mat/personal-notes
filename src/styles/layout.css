@@ -156,6 +156,37 @@ button:hover {
   text-align: center;
 }
 
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 70px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  padding: 0 12px;
+  margin: 0;
+  background: transparent;
+  color: #aaa;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  min-height: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  background: transparent;
+  color: var(--accent-color);
+}
+
 .login-btn {
   width: 100%;
   padding: 11px;

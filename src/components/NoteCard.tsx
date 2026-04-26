@@ -8,6 +8,12 @@ interface NoteCardProps {
   onUpdated: (note: Note) => void;
 }
 
+const autoResize = (el: HTMLTextAreaElement | null) => {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+};
+
 export default function NoteCard({ note, onDeleted, onUpdated }: NoteCardProps) {
   const [title, setTitle] = useState(note.title);
   const [sections, setSections] = useState<NoteSection[]>(note.sections);
@@ -87,7 +93,11 @@ export default function NoteCard({ note, onDeleted, onUpdated }: NoteCardProps) 
           <textarea
             className="note-section-content"
             value={section.content}
-            onChange={(e) => handleSectionChange(index, 'content', e.target.value)}
+            ref={(el) => autoResize(el)}
+            onChange={(e) => {
+              handleSectionChange(index, 'content', e.target.value);
+              autoResize(e.target);
+            }}
             placeholder="Conteúdo"
           />
         </div>

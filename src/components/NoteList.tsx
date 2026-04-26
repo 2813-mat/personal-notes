@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getNotes, deleteNote } from '../api/notes';
 import NoteCard from './NoteCard';
 import { Note } from '../types/Notes';
+import { useNoteSSE } from '../hooks/useNoteSSE';
 
 interface NoteListProps {
   refreshKey: number;
@@ -11,6 +12,8 @@ export default function NoteList({ refreshKey }: NoteListProps) {
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  useNoteSSE(setNotes);
 
   const fetchNotes = async () => {
     setLoading(true);
